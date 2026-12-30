@@ -19,8 +19,9 @@ const Contact = () => {
               <div className="space-y-3 mb-8 text-primary/80">
                 <p>
                   {contact.entity}<br/>
-                  {contact.address[0]}<br/>
-                  {contact.address[1]}<br/>
+                  {contact.address.map((line) => (
+                    <span key={line}>{line}<br/></span>
+                  ))}
                   United States
                 </p>
                 <p>

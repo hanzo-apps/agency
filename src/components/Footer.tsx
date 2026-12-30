@@ -151,9 +151,10 @@ const Footer = () => {
               <li className="flex items-start gap-3 group hover:translate-x-1 transition-transform duration-200">
                 <MapPin size={20} className="text-gray-400 mt-1 flex-shrink-0 group-hover:text-primary transition-colors duration-200" />
                 <span className="text-gray-400 group-hover:text-white transition-colors duration-200">
-                  {contact.entity}<br />
-                  {contact.address[0]}<br />
-                  {contact.address[1]}
+                  {contact.entity}
+                  {contact.address.map((line) => (
+                    <span key={line}><br />{line}</span>
+                  ))}
                 </span>
               </li>
               <li className="flex items-center gap-3 group hover:translate-x-1 transition-transform duration-200">
